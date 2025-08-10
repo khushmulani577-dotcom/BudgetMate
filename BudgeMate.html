@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Event Budget Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .summary-card {
+            transition: all 0.3s ease;
+        }
+        .summary-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        input[type="range"] {
+            -webkit-appearance: none;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 5px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #4f46e5;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+    </style>
+<!-- HEADER -->
+<header class="bg-blue-700 text-white p-4 shadow-md">
+  <div class="max-w-6xl mx-auto flex justify-between items-center">
+    <h1 class="text-2xl font-bold">BudgeMate</h1>
+    <nav class="space-x-4">
+      <a href="#calculator" class="hover:underline">Calculator</a>
+      <a href="about.html" class="hover:underline">About</a>
+      <a href="contact.html" class="hover:underline">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main id="calculator" class="max-w-6xl mx-auto p-6">
+  <!-- Your calculator HTML will be here -->
+</main>
+
+</head>
+<body class="min-h-screen relative">
+    <!-- Animated Background -->
+    <div id="background" class="fixed inset-0 -z-50 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-indigo-50 via-purple-50 to-pink-50 opacity-75 animate-gradient"></div>
+        <div class="absolute inset-0 opacity-20 moving-pattern"></div>
+    </div>
+
+    <style>
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .animate-gradient {
+            background: linear-gradient(270deg, #e0e7ff, #c7d2fe, #a5b4fc);
+            background-size: 300% 300%;
+            animation: gradientFlow 15s ease infinite;
+        }
+    </style>
+    <div class="container mx-auto px-4 py-8">
+        <header class="text-center mb-10">
+            <div class="flex flex-col items-center mb-8">
+                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2fe04bc4-15fa-46d6-8be4-7988afa3fbf7.png" alt="BudgeMate logo" class="h-20 mb-4">
+                <h1 class="text-4xl font-bold text-gray-800 mb-2">BudgeMate</h1> 
+                <p class="text-lg text-gray-600">Smart Budget Planning Simplified</p>
+            </div>
+        </header>
+
+        <div class="flex flex-col lg:flex-row gap-8">
+            <!-- Input Form -->
+            <div class="lg:w-1/2 bg-white p-6 rounded-xl shadow-md">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6">Event Details</h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 mb-2">Event Type</label>
+                        <select id="eventType" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="wedding">Wedding</option>
+                            <option value="birthday">Birthday Party</option>
+                            <option value="corporate">Corporate Event</option>
+                            <option value="reunion">Family Reunion</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 mb-2">Number of Guests</label>
+                        <input type="range" id="guestCount" min="10" max="500" value="50" class="w-full">
+                        <div class="flex justify-between text-sm text-gray-500 mt-1">
+                            <span>10</span>
+                            <span id="guestCountValue" class="font-medium">50</span>
+                            <span>500+</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 mb-2">Venue Type</label>
+                        <select id="venueType" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="backyard">Backyard/Home</option>
+                            <option value="restaurant">Restaurant</option>
+                            <option value="hotel" selected>Hotel Banquet</option>
+                            <option value="venue">Event Venue</option>
+                            <option value="outdoor">Outdoor Park/Tent</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 mb-2">Catering Level</label>
+                        <select id="cateringLevel" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="basic">Basic (₹500-1000/pp)</option>
+                            <option value="standard" selected>Standard (₹1000-2000/pp)</option>
+                            <option value="premium">Premium (₹2000-4000/pp)</option>
+                            <option value="luxury">Luxury (₹4000+/pp)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-gray-700 mb-2">Decor Level</label>
+                        <select id="decorLevel" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                            <option value="minimal">Minimal (₹5000-15000)</option>
+                            <option value="standard" selected>Standard (₹15000-40000)</option>
+                            <option value="elegant">Elegant (₹40000-80000)</option>
+                            <option value="luxury">Luxury (₹80000+)</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center">
+                        <input type="checkbox" id="photography" class="h-5 w-5 text-indigo-600 rounded" checked>
+                        <label for="photography" class="ml-2 text-gray-700">Include Photography (₹15000-40000)</label>
+                    </div>
+
+                    <div class="flex items-center">
+                        <input type="checkbox" id="entertainment" class="h-5 w-5 text-indigo-600 rounded">
+                        <label for="entertainment" class="ml-2 text-gray-700">Include Entertainment (₹10000-60000)</label>
+                    </div>
+
+                    <button id="calculateBtn" class="w-full bg-indigo-600 text-white py-3 px-6 rounded-lg hover:bg-indigo-700 transition duration-300 font-medium">
+                        Calculate Budget
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="lg:w-1/2 space-y-6" id="resultsSection" style="display: none;">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">Estimated Costs</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="text-gray-600">Venue Rental:</span>
+                            <span id="venueCost" class="font-medium">₹0</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="text-gray-600">Catering:</span>
+                            <span id="cateringCost" class="font-medium">₹0</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2">
+                            <span class="text-gray-600">Decorations:</span>
+                            <span id="decorCost" class="font-medium">₹0</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2" id="photographyRow">
+                            <span class="text-gray-600">Photography:</span>
+                            <span id="photographyCost" class="font-medium">₹0</span>
+                        </div>
+                        <div class="flex justify-between border-b pb-2" id="entertainmentRow">
+                            <span class="text-gray-600">Entertainment:</span>
+                            <span id="entertainmentCost" class="font-medium">₹0</span>
+                        </div>
+                        <div class="flex justify-between text-xl pt-2 font-bold text-indigo-700">
+                            <span>Total Estimated Cost:</span>
+                            <span id="totalCost">₹0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Affiliate Recommendations -->
+                <div class="bg-white p-6 rounded-xl shadow-md summary-card">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">Suggested Vendors</h2>
+                    <p class="text-gray-600 mb-4">Based on your event type and budget, we recommend these trusted partners:</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                        <div class="border rounded-lg p-4 hover:bg-gray-50">
+                            <h3 class="font-medium text-gray-800 mb-2">Venue Partners</h3>
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6c4665cd-c2e9-4612-90df-b1ca15f9bb41.png" alt="Elegant wedding venue with chandeliers and reception setup" class="rounded mb-2">
+                            <p class="text-gray-500 text-sm">Find the perfect venue for your special day.</p>
+                            <a href="#" class="text-indigo-600 text-sm font-medium mt-2 inline-block">Explore options →</a>
+                        </div>
+                        <div class="border rounded-lg p-4 hover:bg-gray-50">
+                            <h3 class="font-medium text-gray-800 mb-2">Catering Services</h3>
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1eb764bf-4f60-4e0b-844d-b36d4232e9ea.png" alt="Gourmet catering spread with various dishes and waitstaff serving" class="rounded mb-2">
+                            <p class="text-gray-500 text-sm">Premium catering options tailored to your needs.</p>
+                            <a href="#" class="text-indigo-600 text-sm font-medium mt-2 inline-block">View menus →</a>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center py-6 bg-gray-100 rounded-lg">
+                        <h3 class="text-lg font-medium text-gray-800 mb-2">Need full event planning?</h3>
+                        <p class="text-gray-600 mb-4">Our trusted partners can handle everything from start to finish.</p>
+                        <button class="bg-indigo-600 text-white py-2 px-8 rounded-lg hover:bg-indigo-700 transition duration-300 font-medium">
+                            Connect with Planners
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Background movement with arrow keys
+        document.addEventListener('keydown', (e) => {
+            const bg = document.getElementById('background');
+            let x = 0, y = 0;
+            const speed = 20;
+            
+            switch(e.key) {
+                case 'ArrowUp': y = speed; break;
+                case 'ArrowDown': y = -speed; break;
+                case 'ArrowLeft': x = speed; break;
+                case 'ArrowRight': x = -speed; break;
+            }
+
+            bg.style.transform = translate(${x}px, ${y}px);
+        });
+
+        // Existing JS code continues...
+    </script>
+
+    <div class="bg-gray-800 text-white py-6 mt-10">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="text-xl font-medium mb-2">Indian Wedding & Event Planners</h3>
+            <p class="mb-4">Contact us for best deals in your city</p>
+            <div class="flex justify-center space-x-6">
+                <a href="#" class="text-indigo-300 hover:text-white">Delhi NCR</a>
+                <a href="#" class="text-indigo-300 hover:text-white">Mumbai</a>
+                <a href="#" class="text-indigo-300 hover:text-white">Bangalore</a>
+                <a href="#" class="text-indigo-300 hover:text-white">Hyderabad</a>
+                <a href="#" class="text-indigo-300 hover:text-white">Other Cities</a>
+            </div>
+            <div class="mt-6 pt-6 border-t border-gray-700">
+                <p>© 2023 BudgeMate - Smart Budget Planning Tool</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Price ranges for different options
+        const venuePrices = {
+            backyard: { min: 0, max: 15000 },
+            restaurant: { min: 40000, max: 200000 },
+            hotel: { min: 80000, max: 400000 },
+            venue: { min: 60000, max: 320000 },
+            outdoor: { min: 20000, max: 120000 }
+        };
+
+        const cateringPrices = {
+            basic: { min: 500, max: 1000 },
+            standard: { min: 1000, max: 2000 },
+            premium: { min: 2000, max: 4000 },
+            luxury: { min: 4000, max: 8000 }
+        };
+
+        const decorPrices = {
+            minimal: { min: 5000, max: 15000 },
+            standard: { min: 15000, max: 40000 },
+            elegant: { min: 40000, max: 80000 },
+            luxury: { min: 80000, max: 300000 }
+        };
+
+        // DOM elements
+        const guestCount = document.getElementById('guestCount');
+        const guestCountValue = document.getElementById('guestCountValue');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const resultsSection = document.getElementById('resultsSection');
+
+        // Update guest count display
+        guestCount.addEventListener('input', function() {
+            guestCountValue.textContent = this.value;
+        });
+
+        // Calculate budget
+        calculateBtn.addEventListener('click', function() {
+            // Get all input values
+            const eventType = document.getElementById('eventType').value;
+            const guests = parseInt(guestCount.value);
+            const venueType = document.getElementById('venueType').value;
+            const cateringLevel = document.getElementById('cateringLevel').value;
+            const decorLevel = document.getElementById('decorLevel').value;
+            const photography = document.getElementById('photography').checked;
+            const entertainment = document.getElementById('entertainment').checked;
+
+            // Calculate costs
+            const venueCost = calculateRange(venuePrices[venueType], guests);
+            const cateringCost = calculateRange(cateringPrices[cateringLevel], guests) * guests;
+            const decorCost = calculateRange(decorPrices[decorLevel], guests);
+            const photographyCost = photography ? randomBetween(15000, 40000) : 0;
+            const entertainmentCost = entertainment ? randomBetween(10000, 60000) : 0;
+
+            const totalCost = venueCost + cateringCost + decorCost + photographyCost + entertainmentCost;
+
+            // Display results
+            document.getElementById('venueCost').textContent = formatCurrency(venueCost);
+            document.getElementById('cateringCost').textContent = formatCurrency(cateringCost);
+            document.getElementById('decorCost').textContent = formatCurrency(decorCost);
+            document.getElementById('photographyCost').textContent = formatCurrency(photographyCost);
+            document.getElementById('entertainmentCost').textContent = formatCurrency(entertainmentCost);
+            document.getElementById('totalCost').textContent = formatCurrency(totalCost);
+
+            // Show/hide optional rows
+            photography ? 
+                document.getElementById('photographyRow').style.display = 'flex' : 
+                document.getElementById('photographyRow').style.display = 'none';
+            
+            entertainment ? 
+                document.getElementById('entertainmentRow').style.display = 'flex' : 
+                document.getElementById('entertainmentRow').style.display = 'none';
+
+            // Show results section
+            resultsSection.style.display = 'block';
+        });
+
+        // Helper functions
+        function calculateRange(range, guests) {
+            // Adjust some ranges based on guest count
+            const guestFactor = Math.min(Math.max(guests / 100, 0.5), 2); // Between 0.5 and 2
+            const min = range.min * guestFactor;
+            const max = range.max * guestFactor;
+            return randomBetween(min, max);
+        }
+
+        function randomBetween(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function formatCurrency(amount) {
+            return '₹' + amount.toLocaleString('en-IN');
+        }
+    </script>
+</body>
+</html>

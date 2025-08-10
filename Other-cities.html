@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>City Event Planners</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  <!-- HEADER -->
+  <header class="bg-blue-700 text-white p-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold">BudgeMate - City Planners</h1>
+      <nav class="space-x-4">
+        <a href="BudgeMate.html" class="hover:underline">Home</a>
+        <a href="about.html" class="hover:underline">About</a>
+        <a href="contact.html" class="hover:underline">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-6xl mx-auto p-6">
+    <h2 class="text-3xl font-bold mb-6 text-center">Find Your City Planner</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      
+      <!-- CITY CARDS -->
+      <script>
+        const cities = [
+          "Delhi", "Mumbai", "Kolkata", "Bangalore", "Chennai", "Hyderabad", 
+          "Ahmedabad", "Pune", "Surat", "Jaipur", "Kanpur", "Lucknow"
+        ];
+      </script>
+
+      <div id="city-list" class="contents"></div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-gray-900 text-gray-300 p-4 mt-10">
+    <div class="max-w-6xl mx-auto flex justify-between items-center flex-wrap">
+      <p>&copy; 2025 BudgeMate. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="contact-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+    <div class="bg-white rounded-lg p-6 shadow-lg w-80 relative">
+      <button id="close-modal" class="absolute top-2 right-2 text-gray-500 hover:text-black">&times;</button>
+      <h3 class="text-xl font-bold mb-4" id="modal-city">City Name</h3>
+      <p><strong>Phone:</strong> +91 98765 43210</p>
+      <p><strong>Email:</strong> planner@example.com</p>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script>
+    const cityListContainer = document.getElementById("city-list");
+    const modal = document.getElementById("contact-modal");
+    const closeModalBtn = document.getElementById("close-modal");
+    const modalCity = document.getElementById("modal-city");
+
+    // Generate city cards
+    cities.forEach(city => {
+      const cityCard = document.createElement("div");
+      cityCard.className = "bg-white shadow-md rounded-lg p-4 text-center";
+      cityCard.innerHTML = `
+        <h3 class="text-xl font-semibold mb-2">${city}</h3>
+        <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
+          onclick="openModal('${city}')">Contact Planner</button>
+      `;
+      cityListContainer.appendChild(cityCard);
+    });
+
+    // Open modal
+    function openModal(cityName) {
+      modalCity.textContent = cityName;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    // Close modal
+    closeModalBtn.addEventListener("click", () => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+    });
+  </script>
+
+</body>
+</html>
